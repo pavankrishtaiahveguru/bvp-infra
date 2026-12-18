@@ -1,26 +1,233 @@
 @import "tailwindcss";
 
 :root {
+  /* Brand — refined against the BVP logo (royal blue, azure, emerald, lime) */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #101828;
+
+  --primary: #073b8f;
+  --primary-dark: #06265d;
+  --primary-light: #0875d1;
+
+  --accent: #00a83a;
+  --accent-light: #a8d900;
+  --accent-dark: #087a32;
+
+  --secondary: #f4f7fa;
+  --muted: #566074; /* 5.9:1 on white */
+  --border: #e5eaf0;
+
+  --dark: #071626;
+  --dark-secondary: #102a43;
+  --on-dark: #e8eef6;       /* off-white for long text on navy */
+  --on-dark-muted: #9fb0c4; /* 7:1 on --dark */
+  --dark-deep: #040d17;
+  --on-primary-soft: #c3d3ea; /* 8:1 on --primary-dark */
+  --on-primary-muted: #b3c6e0;
+
+  /* Type: families */
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type: fluid scale (roles) */
+  --text-hero: clamp(2.5rem, 1rem + 5.2vw, 7rem);
+  --text-display: clamp(2.25rem, 1rem + 4.2vw, 5.5rem);
+  --text-heading: clamp(2rem, 1.1rem + 3vw, 4.25rem);
+  --text-subheading: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-label: 0.8125rem;
+  --text-stat: clamp(3rem, 1.5rem + 5vw, 6.5rem);
+
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-dark: var(--dark);
+  --color-dark-secondary: var(--dark-secondary);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-dark-deep: var(--dark-deep);
+  --color-on-primary-soft: var(--on-primary-soft);
+  --color-on-primary-muted: var(--on-primary-muted);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
+
+html { background: var(--dark); scroll-padding-top: 6rem; }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
+
+@layer components {
+/* ---------- Typography roles ---------- */
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+.t-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.t-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+/* Inner-page H1: one step below the homepage hero so pages never compete with it */
+.t-page {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.2rem + 4.2vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.t-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  max-width: 16ch;
+}
+.t-subheading {
+  font-family: var(--font-display);
+  font-size: var(--text-subheading);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.t-body { font-size: var(--text-body); line-height: 1.65; max-width: 62ch; }
+.t-small { font-size: var(--text-small); line-height: 1.55; }
+.t-nav { font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+.t-btn { font-size: 0.9375rem; font-weight: 600; line-height: 1.2; }
+.t-label { font-size: var(--text-label); font-weight: 500; line-height: 1.4; }
+.t-eyebrow { font-size: var(--text-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.4; }
+.t-stat {
+  font-family: var(--font-display);
+  font-size: var(--text-stat);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- Layout ---------- */
+.container-custom {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section { padding-block: clamp(4rem, 8vw, 8rem); position: relative; }
+.on-dark { background: var(--dark); color: var(--on-dark); }
+.on-dark .t-body, .on-dark .t-small { color: var(--on-dark-muted); }
+
+/* Logo mark: black plate of the PNG disappears on navy via blend. */
+.logo-mark { position: relative; overflow: hidden; aspect-ratio: 1.37; flex: none; }
+.logo-mark img { position: absolute; width: 128.2%; max-width: none; height: auto; left: -14.1%; top: -10.5%; mix-blend-mode: lighten; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative; display: inline-flex; align-items: center; gap: 0.75rem;
+  min-height: 3.25rem; padding: 0 1.75rem; border: 1px solid transparent;
+  overflow: hidden; isolation: isolate; white-space: nowrap;
+  transition: color 0.45s cubic-bezier(.2,.7,.2,1), border-color 0.45s;
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  transform: translateY(101%); transition: transform 0.5s cubic-bezier(.2,.7,.2,1);
+}
+.btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
+.btn svg { transition: transform 0.4s cubic-bezier(.2,.7,.2,1); }
+.btn:hover svg { transform: translateX(4px); }
+.btn-solid { background: var(--accent); color: #04180b; }
+.btn-solid::before { background: var(--accent-light); }
+.btn-outline { border-color: rgba(255,255,255,0.4); color: #fff; }
+.btn-outline::before { background: #fff; }
+.btn-outline:hover { color: var(--dark); }
+.btn-outline-dark { border-color: var(--foreground); color: var(--foreground); }
+.btn-outline-dark::before { background: var(--primary); }
+.btn-outline-dark:hover { color: #fff; border-color: var(--primary); }
+/* Quiet secondary action: text link with an animated underline */
+.btn-link { padding: 0; min-height: 3.25rem; color: #fff; }
+.btn-link::before { display: none; }
+.btn-link span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size .5s cubic-bezier(.2,.7,.2,1); }
+.btn-link:hover span { background-size: 0 1px; background-position: 100% 100%; }
+
+}
+
+/* ---------- Animation initial states (prevent flash; GSAP takes over) ---------- */
+.tr-word { display: inline-block; opacity: 0; will-change: transform; } /* opacity (not transform) so GSAP's yPercent is the only transform */
+.tr-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.reveal { opacity: 0; transform: translateY(40px); will-change: transform, opacity; }
+.img-mask { clip-path: inset(0 0 100% 0); }
+.img-mask .img-inner { transform: scale(1.25); }
+/* Hero entrance: hidden until the timeline runs, so nothing flashes before hydration */
+.hero-rule, .hero-hairline, .hero-eyebrow, .hero-desc, .hero-cta, .hero-note, .hero-scroll { opacity: 0; }
+.hero-louver { will-change: transform; backface-visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .tr-word, .reveal, .img-mask .img-inner { transform: none !important; opacity: 1 !important; }
+  .hero-rule, .hero-hairline, .hero-eyebrow, .hero-desc, .hero-cta, .hero-note, .hero-scroll { opacity: 1 !important; }
+  .img-mask { clip-path: none !important; }
+  .hero-louvers { display: none !important; }
+  * { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---------- Misc ---------- */
+.skip-link {
+  position: fixed; left: 1rem; top: -4rem; z-index: 200; background: var(--accent-light);
+  color: #04180b; padding: 0.75rem 1rem; font-weight: 600; transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
+button, a { cursor: pointer; }
+img { max-width: 100%; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Client marquee: soft fade at both edges */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+@media (prefers-reduced-motion: reduce) { .marquee-mask { -webkit-mask-image: none; mask-image: none; } }
+
+/* Client logo sizing: scale factor for the area-normalised widths set in LogoMarquee */
+.logo-tile { --logo-s: 0.68; }
+@media (min-width: 640px) { .logo-tile { --logo-s: 1; } }
+
+/* Process: the active step's numeral takes the brand colour */
+.step .step-num { color: color-mix(in srgb, var(--primary) 22%, white); transition: color 0.6s ease; }
+.step.is-active .step-num { color: var(--primary); }
