@@ -29,7 +29,7 @@ export default function Hero() {
         .fromTo(".hero-hairline", { scaleX: 0, opacity: 1 }, { scaleX: 1, opacity: 1, duration: 1.4, ease: EASE.mask }, 1.4)
         .fromTo(".hero-desc", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: DUR.base }, 1.6)
         .fromTo(".hero-cta", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: DUR.base, stagger: 0.12 }, 1.75)
-        .fromTo(".hero-note", { opacity: 0 }, { opacity: 1, duration: DUR.base }, 2.1)
+        // .fromTo(".hero-note", { opacity: 0 }, { opacity: 1, duration: DUR.base }, 2.1)
         .fromTo(".hero-scroll", { opacity: 0 }, { opacity: 1, duration: DUR.base }, 2.2)
         .fromTo(".hero-scroll-line", { scaleY: 0 }, { scaleY: 1, duration: 1, transformOrigin: "top" }, 2.2);
       gsap.to(".hero-scroll-dot", { yPercent: 280, repeat: -1, duration: 1.8, ease: EASE.inOut, delay: 3.2, repeatDelay: 0.3 });
@@ -72,9 +72,7 @@ export default function Hero() {
       </div>
       <div className="hero-scrim pointer-events-none absolute inset-0 -z-[5] bg-dark opacity-0" aria-hidden="true" />
 
-      <p className="hero-note t-label absolute right-[var(--gutter)] top-24 z-10 bg-dark/55 px-3 py-1.5 text-white/85">
-        Illustrative image, not a BVP project
-      </p>
+      
 
       <div className="container-custom relative z-10 flex min-h-dvh flex-col justify-end pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-40 lg:pb-8 lg:pt-32">
         <div className="hero-title">

@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { gsap, useGSAP, MQ } from "@/lib/gsap";
+import { gsap, useGSAP, MQ, ScrollTrigger } from "@/lib/gsap";
 import TextReveal from "@/components/animations/TextReveal";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import ProjectCard from "@/components/ui/ProjectCard";
@@ -9,7 +9,7 @@ import { projects } from "@/data/projects";
 
 // Varied widths/heights give the desktop gallery an editorial rhythm.
 const widths = ["lg:w-[34vw]", "lg:w-[26vw]", "lg:w-[38vw]", "lg:w-[28vw]", "lg:w-[34vw]", "lg:w-[26vw]", "lg:w-[36vw]", "lg:w-[30vw]", "lg:w-[34vw]", "lg:w-[30vw]"];
-const imgH = "aspect-[4/5] lg:aspect-auto lg:h-[clamp(240px,38vh,440px)]";
+const imgH = "h-[clamp(9rem,31svh,30rem)] [@media(max-height:620px)_and_(max-width:1023px)]:h-[27svh] lg:h-[clamp(240px,38vh,440px)]";
 
 export default function FeaturedProjects() {
   const root = useRef(null);
@@ -18,7 +18,9 @@ export default function FeaturedProjects() {
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    mm.add(MQ.desktop, () => {
+    // One pinned, scrubbed horizontal gallery on every device: vertical scroll (wheel or touch)
+    // drives the track sideways. Travel is measured from the real track and container widths.
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const dist = () => Math.max(0, track.current.scrollWidth - pin.current.clientWidth);
       gsap.to(track.current, {
         x: () => -dist(), ease: "none",
@@ -28,9 +30,23 @@ export default function FeaturedProjects() {
           onUpdate: (self) => gsap.set(".proj-progress", { scaleX: self.progress }),
         },
       });
+      // Re-measure when the track's own size changes (fonts, images, orientation).
+      let raf = 0, first = true;
+      const ro = new ResizeObserver(() => {
+        if (first) { first = false; return; }
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+      });
+      ro.observe(track.current);
+      return () => { ro.disconnect(); cancelAnimationFrame(raf); };
     });
-    mm.add(MQ.mobile, () => {
-      gsap.fromTo(".project-card", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: track.current, start: "top 85%", toggleActions: "play none none none" } });
+    // Reduced motion: no pin, the gallery is a keyboard-scrollable region.
+    mm.add(MQ.reduce, () => {
+      const el = track.current;
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("role", "region");
+      el.setAttribute("aria-label", "Featured projects, scroll horizontally");
+      return () => { el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-label"); };
     });
     gsap.utils.toArray(".idx-row").forEach((row) => {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -42,22 +58,22 @@ export default function FeaturedProjects() {
 
   return (
     <section id="projects" ref={root} className="on-dark overflow-x-clip">
-      <div ref={pin} className="flex flex-col justify-center py-24 lg:h-dvh lg:py-0">
-        <div className="container-custom grid items-end gap-8 lg:grid-cols-12 lg:pb-10 lg:pt-16">
+      <div ref={pin} className="flex h-svh flex-col justify-center gap-4 pb-6 pt-[5.5rem] lg:h-dvh lg:gap-0 lg:py-0 motion-reduce:h-auto motion-reduce:py-24">
+        <div className="container-custom grid items-end gap-4 lg:grid-cols-12 lg:gap-8 lg:pb-10 lg:pt-16">
           <TextReveal as="h2" className="t-heading text-white lg:col-span-8" lines={["Spaces That Speak", "Through Their Work."]} />
           <div className="flex flex-col gap-6 lg:col-span-4 lg:items-end">
-            <ScrollReveal as="p" className="t-body text-on-dark-muted lg:text-right">Real BVP site and project photography, grouped by client.</ScrollReveal>
+            <ScrollReveal as="p" className="t-body text-on-dark-muted lg:text-right [@media(max-height:700px)_and_(max-width:1023px)]:hidden">Real BVP site and project photography, grouped by client.</ScrollReveal>
             <Button href="/projects" variant="outline">Explore All Projects</Button>
           </div>
         </div>
 
-        <div ref={track} className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[var(--gutter)] pb-4 lg:mt-0 lg:w-max lg:snap-none lg:items-start lg:gap-10 lg:overflow-visible lg:pb-0 lg:pr-[10vw]">
+        <div ref={track} className="no-scrollbar flex w-max items-start gap-4 px-[var(--gutter)] sm:gap-6 lg:gap-10 lg:pr-[10vw] motion-reduce:w-auto motion-reduce:snap-x motion-reduce:snap-mandatory motion-reduce:overflow-x-auto motion-reduce:pb-4 lg:motion-reduce:w-auto">
           {projects.map((p, i) => (
-            <ProjectCard key={p.name} project={p} index={i} imageClass={imgH} className={`w-[78vw] snap-start sm:w-[56vw] lg:max-w-[680px] ${widths[i]} ${i % 2 ? "lg:mt-14" : ""}`} />
+            <ProjectCard key={p.name} project={p} index={i} imageClass={imgH} className={`w-[78vw] sm:w-[56vw] motion-reduce:snap-start lg:max-w-[680px] ${widths[i]} ${i % 2 ? "lg:mt-14" : ""}`} />
           ))}
         </div>
 
-        <div className="container-custom mt-8 hidden lg:block" aria-hidden="true">
+        <div className="container-custom lg:mt-8 motion-reduce:hidden" aria-hidden="true">
           <div className="h-px w-full bg-white/15"><div className="proj-progress h-full origin-left scale-x-0 bg-accent-light" /></div>
         </div>
       </div>

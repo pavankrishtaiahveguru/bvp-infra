@@ -1,4 +1,4 @@
-import PageHeader from "@/components/layout/PageHeader";
+import AboutHero from "@/components/pages/AboutHero";
 import CTABand from "@/components/layout/CTABand";
 import ProjectProcess from "@/components/sections/ProjectProcess";
 import Impact from "@/components/sections/Impact";
@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <>
-      <PageHeader crumb="About" path="/about" lines={["One team, from first", "concept to handover."]} intro="BVP Infra Projects plans, coordinates and builds workplaces: civil work, interiors, services and finishes under one vision." />
+      <AboutHero />
       <CompanyIntro />
       <VisionMission />
       <PhilosophyList />

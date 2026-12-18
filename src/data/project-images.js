@@ -110,7 +110,7 @@ export const projectImages = {
    "src": "/images/BVP_projects/Infosys/Infosys%20Mangalore%20VC%20Hall/Infosys_Mangalore_VC_Hall_Finished_VC_Hall_Interior_06.jpeg",
    "w": 1599,
    "h": 899,
-   "stage": "completed",
+   "stage": "progress",
    "label": "Finished VC Hall Interior"
   }
  ],
