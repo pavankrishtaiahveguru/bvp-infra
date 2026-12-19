@@ -1,37 +1,18 @@
 import TextReveal from "@/components/animations/TextReveal";
-import ScrollReveal from "@/components/animations/ScrollReveal";
 import RevealGrid from "@/components/animations/RevealGrid";
 import EnquiryForm from "./EnquiryForm";
-import { CONTACT } from "@/data/contact";
+import ContactPanel from "./ContactPanel";
 
 export function ContactMain() {
   return (
-    <section className="section bg-background" aria-label="Enquiry form and contact details">
-      <div className="container-custom grid gap-16 lg:grid-cols-12 lg:gap-12">
-        <ScrollReveal className="lg:col-span-7"><EnquiryForm /></ScrollReveal>
-
-        <ScrollReveal delay={0.15} as="aside" className="lg:col-span-4 lg:col-start-9" aria-labelledby="details-h">
-          <div className="on-dark relative overflow-hidden p-8 lg:sticky lg:top-28 lg:p-10">
-            <div className="pointer-events-none absolute -right-10 top-0 h-full w-1/3 skew-x-[-14deg] bg-primary-dark" aria-hidden="true" />
-            <div className="relative">
-              <h2 id="details-h" className="t-subheading text-white">Contact details</h2>
-              <dl className="mt-8 grid gap-7">
-                <div>
-                  <dt className="t-label text-on-dark-muted">Contact person</dt>
-                  <dd className="t-subheading mt-1 text-[1.375rem] text-white">{CONTACT.person}</dd>
-                </div>
-                <div>
-                  <dt className="t-label text-on-dark-muted">Phone</dt>
-                  <dd className="mt-1"><a href={CONTACT.phoneHref} className="t-subheading tabular inline-flex min-h-11 items-center text-[1.375rem] text-white underline decoration-white/30 underline-offset-8 transition-colors hover:text-accent-light hover:decoration-accent-light">{CONTACT.phoneDisplay}</a></dd>
-                </div>
-                <div>
-                  <dt className="t-label text-on-dark-muted">Email</dt>
-                  <dd className="mt-1"><a href={CONTACT.emailHref} className="t-subheading inline-flex min-h-11 items-center break-all text-[1.125rem] text-white underline decoration-white/30 underline-offset-8 transition-colors hover:text-accent-light hover:decoration-accent-light sm:text-[1.375rem]">{CONTACT.email}</a></dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </ScrollReveal>
+    <section className="section relative isolate overflow-hidden bg-background" aria-label="Enquiry form and contact details">
+      {/* Quiet geometric wash behind the panel column */}
+      <div className="pointer-events-none absolute -right-32 top-0 -z-10 hidden h-full w-2/5 skew-x-[-14deg] bg-secondary md:block" aria-hidden="true" />
+      <div className="container-custom grid gap-16 md:grid-cols-12 md:gap-8 xl:gap-12">
+        <div className="min-w-0 md:col-span-7"><EnquiryForm /></div>
+        <aside className="min-w-0 md:col-span-5 xl:col-span-4 xl:col-start-9" aria-labelledby="details-h">
+          <div className="md:sticky md:top-28"><ContactPanel /></div>
+        </aside>
       </div>
     </section>
   );

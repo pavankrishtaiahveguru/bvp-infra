@@ -1,5 +1,6 @@
 import PageHeader from "@/components/layout/PageHeader";
 import { ContactMain, EnquiryGuide } from "@/components/pages/ContactSections";
+import ContactHeroArt from "@/components/pages/ContactHeroArt";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -11,7 +12,14 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   return (
     <>
-      <PageHeader crumb="Contact" path="/contact" lines={["Tell us about", "your project."]} intro="Send an enquiry, or call or email Vinod Kumar B directly." />
+      <PageHeader
+        crumb="Contact"
+        path="/contact"
+        eyebrow="Let’s build something great"
+        lines={["Let’s discuss your", "next project."]}
+        intro="From commercial construction to workplace transformations, tell us what you have in mind."
+        art={<ContactHeroArt />}
+      />
       <ContactMain />
       <EnquiryGuide />
     </>

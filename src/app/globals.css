@@ -175,6 +175,20 @@ p, li { text-wrap: pretty; }
 .btn-outline-dark { border-color: var(--foreground); color: var(--foreground); }
 .btn-outline-dark::before { background: var(--primary); }
 .btn-outline-dark:hover { color: #fff; border-color: var(--primary); }
+/* ---------- Form fields ---------- */
+.field {
+  display: block; width: 100%; min-height: 3.5rem; margin-top: 0.5rem; padding: 0.875rem 1rem;
+  border: 1px solid #8b96a8; /* 3:1 against white, so the field edge is perceivable */
+  border-radius: 0; background: #fbfcfd; color: var(--foreground); font: inherit; font-size: 1rem; line-height: 1.5;
+  transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+.field::placeholder { color: var(--muted); opacity: 1; }
+select.field:invalid { color: var(--muted); }
+select.field option { color: var(--foreground); }
+.field:hover { border-color: var(--primary); }
+.field:focus, .field:focus-visible { outline: 2px solid transparent; border-color: var(--accent-dark); background: #fff; box-shadow: inset 0 -2px 0 var(--accent-dark), 0 0 0 3px rgba(0,168,58,0.18); }
+.field[aria-invalid="true"] { border-color: #b91c1c; }
+
 /* Quiet secondary action: text link with an animated underline */
 .btn-link { padding: 0; min-height: 3.25rem; color: #fff; }
 .btn-link::before { display: none; }
@@ -231,3 +245,74 @@ html.lenis, html.lenis body { height: auto; }
 /* Process: the active step's numeral takes the brand colour */
 .step .step-num { color: color-mix(in srgb, var(--primary) 22%, white); transition: color 0.6s ease; }
 .step.is-active .step-num { color: var(--primary); }
+
+/* ---------- Preloader ---------- */
+.preloader {
+  position: fixed; inset: 0; z-index: 150; /* above the navbar (100), below the skip link (200) */
+  display: grid; place-items: center; overflow: hidden; touch-action: none;
+  background: #07111d; color: #fff; text-align: center;
+  /* Failsafe: never block the site, even if JavaScript fails to load. */
+  animation: preloader-failsafe 0s linear 10s forwards;
+}
+/* Atmosphere: ambient light, a reflection, vignette and grain. Gradients only, no live filters. */
+.preloader-ambient {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(160deg, #09182a 0%, #07111d 55%, #09182a 100%);
+  opacity: 0;
+  animation: preloader-show 0.4s ease 2.5s forwards; /* slow network: show before JS arrives */
+}
+.preloader-ambient > span { position: absolute; }
+.preloader-light { width: 110vmax; height: 110vmax; border-radius: 50%; will-change: transform; }
+.preloader-light-blue { top: -65vmax; left: -45vmax; background: radial-gradient(closest-side, rgba(7,85,184,0.3), rgba(7,85,184,0.12) 50%, transparent); }
+.preloader-light-green { right: -55vmax; bottom: -70vmax; background: radial-gradient(closest-side, rgba(0,168,59,0.13), rgba(0,168,59,0.05) 50%, transparent); }
+.preloader-light-deep { top: -40vmax; right: -60vmax; background: radial-gradient(closest-side, rgba(7,85,184,0.16), transparent); }
+/* A broad, faint diagonal sheen, like light off a glazed facade */
+.preloader-reflection {
+  top: -20%; bottom: -20%; left: -10%; width: 80%; will-change: transform;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent);
+  background: linear-gradient(105deg, transparent 20%, rgba(190,214,245,0.022) 42%, rgba(190,214,245,0.038) 50%, rgba(163,217,0,0.012) 60%, transparent 80%);
+}
+.preloader-vignette {
+  inset: 0;
+  background: radial-gradient(ellipse 100% 90% at 50% 45%, rgba(38,66,104,0.14), transparent 45%, rgba(2,6,12,0.35) 75%, rgba(2,6,12,0.7));
+}
+/* Static film grain; the noise tile is rasterised once */
+.preloader-grain { inset: 0; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.preloader-content {
+  position: relative; display: flex; flex-direction: column; align-items: center; padding: 1.5rem;
+  opacity: 0;
+  animation: preloader-show 0.4s ease 2.5s forwards; /* slow network: show before JS arrives */
+}
+.preloader-logo { width: clamp(11rem, min(52vw, 40vh), 16rem); }
+.preloader-logo img { display: block; width: 100%; height: auto; }
+.preloader-name { margin-top: 1.5rem; overflow: hidden; padding-bottom: 0.1em; font-family: var(--font-display); font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+.preloader-name-text { display: block; }
+.preloader-tagline { margin-top: 0.5rem; color: var(--on-dark-muted); font-size: var(--text-small); line-height: 1.5; letter-spacing: 0.02em; }
+.preloader-track { margin-top: 3rem; width: 8rem; height: 1px; overflow: hidden; background: rgba(255,255,255,0.12); }
+.preloader-sweep { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #00a83a, #a8d900); animation: preloader-sweep 1.6s cubic-bezier(.65,0,.35,1) infinite; }
+html[data-preloading] { overflow: hidden; }
+html[data-preloader-seen] .preloader { display: none; } /* already shown this session */
+
+/* Mobile and tablet: a slightly larger mark and line, a soft blue wash behind the logo, a touch more sheen */
+@media (max-width: 1024px) {
+  .preloader-logo { position: relative; width: clamp(12rem, min(57vw, 43.5vh), 17.5rem); }
+  .preloader-logo::before {
+    content: ""; position: absolute; inset: -55% -40%; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(7,85,184,0.2), rgba(7,85,184,0.09) 50%, transparent);
+  }
+  .preloader-logo img { position: relative; }
+  .preloader-track { width: 9.5rem; }
+  .preloader-reflection {
+    background: linear-gradient(105deg, transparent 20%, rgba(190,214,245,0.03) 42%, rgba(190,214,245,0.052) 50%, rgba(163,217,0,0.015) 60%, transparent 80%);
+  }
+}
+
+@keyframes preloader-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes preloader-show { to { opacity: 1; } }
+@keyframes preloader-failsafe { to { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-content, .preloader-ambient { opacity: 1; animation: none; }
+  .preloader-track { display: none; }
+}

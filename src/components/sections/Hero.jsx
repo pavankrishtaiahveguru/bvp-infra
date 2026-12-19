@@ -3,6 +3,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { DUR, EASE } from "@/lib/motion";
+import { onPreloaderDone } from "@/lib/preloader";
 import TextReveal from "@/components/animations/TextReveal";
 import Button from "@/components/ui/Button";
 
@@ -18,7 +19,7 @@ export default function Hero() {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       // Entrance: louvers lift off the image, then type and actions follow.
-      const tl = gsap.timeline({ defaults: { ease: EASE.out } });
+      const tl = gsap.timeline({ paused: true, defaults: { ease: EASE.out } });
       // Transform-only motion on GPU layers; panels are removed from layout
       // and will-change is dropped once they finish, so nothing shifts or lingers.
       tl.fromTo(".hero-img", { scale: 1.3 }, { scale: 1, duration: 2.6, ease: EASE.mask, force3D: true, onComplete: () => gsap.set(".hero-img", { willChange: "auto" }) }, 0)
@@ -32,6 +33,7 @@ export default function Hero() {
         // .fromTo(".hero-note", { opacity: 0 }, { opacity: 1, duration: DUR.base }, 2.1)
         .fromTo(".hero-scroll", { opacity: 0 }, { opacity: 1, duration: DUR.base }, 2.2)
         .fromTo(".hero-scroll-line", { scaleY: 0 }, { scaleY: 1, duration: 1, transformOrigin: "top" }, 2.2);
+      const offPreloader = onPreloaderDone(() => tl.play());
       gsap.to(".hero-scroll-dot", { yPercent: 280, repeat: -1, duration: 1.8, ease: EASE.inOut, delay: 3.2, repeatDelay: 0.3 });
 
       // Single scrubbed exit: image drifts, headline lifts, scrim darkens so the
@@ -41,6 +43,8 @@ export default function Hero() {
         .to(".hero-media", { yPercent: 12 * k, ease: "none" }, 0)
         .to(".hero-title", { yPercent: -10 * k, ease: "none" }, 0)
         .to(".hero-scrim", { opacity: 0.7, ease: "none" }, 0);
+
+      return offPreloader;
     });
 
     return () => mm.revert();

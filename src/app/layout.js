@@ -3,6 +3,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import Preloader from "@/components/common/Preloader";
 import { CONTACT } from "@/data/contact";
 
 // Two families: Sora for display/headings, Manrope for body and UI.
@@ -48,13 +49,15 @@ const orgLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${sora.variable} ${manrope.variable}`}>
+    // The preloader's inline script may add an attribute to <html> before hydration.
+    <html lang="en" className={`${sora.variable} ${manrope.variable}`} suppressHydrationWarning>
       <body>
         <noscript>
-          <style>{".tr-word,.reveal,.hero-rule,.hero-hairline,.hero-eyebrow,.hero-desc,.hero-cta,.hero-note,.hero-scroll{opacity:1!important;transform:none!important}.img-mask{clip-path:none!important}.img-mask .img-inner{transform:none!important}.hero-louvers{display:none!important}"}</style>
+          <style>{".tr-word,.reveal,.hero-rule,.hero-hairline,.hero-eyebrow,.hero-desc,.hero-cta,.hero-note,.hero-scroll{opacity:1!important;transform:none!important}.img-mask{clip-path:none!important}.img-mask .img-inner{transform:none!important}.hero-louvers,.preloader{display:none!important}"}</style>
         </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         <a href="#main" className="skip-link">Skip to content</a>
+        <Preloader />
         <SmoothScroll>
           <Navbar />
           <main id="main">{children}</main>
