@@ -3,7 +3,7 @@ import TextReveal from "@/components/animations/TextReveal";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import ImageReveal from "@/components/animations/ImageReveal";
 import RevealGrid from "@/components/animations/RevealGrid";
-import { photos } from "@/data/projects";
+import { bvp } from "@/data/bvp-photos";
 
 // All wording below is drawn from the site's existing approved copy.
 export function CompanyIntro() {
@@ -25,8 +25,8 @@ export function CompanyIntro() {
           </div>
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
-          <ImageReveal src={photos.wiproTeam} alt="BVP site team at work on the Wipro GNDC SOC project" className="aspect-[4/5]" sizes="(min-width:1024px) 38vw, 100vw" position="center 30%" fast />
-          <p className="t-label mt-3 text-muted">Wipro GNDC SOC, site team (site progress photograph)</p>
+          <ImageReveal src={bvp.stairHall.src} alt={bvp.stairHall.alt} className="aspect-[4/5]" sizes="(min-width:1024px) 38vw, 100vw" position="center 55%" fast />
+          <p className="t-label mt-3 text-muted">BVP project photograph, interior staircase</p>
         </div>
       </div>
     </section>

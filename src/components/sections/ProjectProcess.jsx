@@ -5,12 +5,13 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { DUR, EASE, STAGGER } from "@/lib/motion";
 import TextReveal from "@/components/animations/TextReveal";
 import { photos } from "@/data/projects";
+import { bvp } from "@/data/bvp-photos";
 
 const steps = [
   { n: "01", title: "Understand", text: "Client requirements and project vision.", src: photos.lithopDrawing, alt: "Site section drawing for Phoenix Lithop", caption: "Phoenix Lithop, site drawing" },
   { n: "02", title: "Plan", text: "Planning, coordination and design.", src: photos.avanceLandscape, alt: "Landscape and entrance render for Phoenix aVance", caption: "Phoenix aVance, design render" },
-  { n: "03", title: "Execute", text: "Construction, interior and infrastructure execution.", src: photos.mangaloreCeiling, alt: "Ceiling services installation underway at Infosys Mangalore VC Hall", caption: "Infosys Mangalore VC Hall, on site" },
-  { n: "04", title: "Deliver", text: "Finishing, quality checks and project completion.", src: photos.ivyWood, alt: "Timber ceiling and glazed interior at Phoenix IVY", caption: "Phoenix IVY, interior" },
+  { n: "03", title: "Execute", text: "Construction, interior and infrastructure execution.", src: bvp.structure.src, alt: "Concrete column, cantilevered timber-clad roof and glazing on a building under construction", caption: "BVP project photograph, construction on site", position: "center 48%" },
+  { n: "04", title: "Deliver", text: "Finishing, quality checks and project completion.", src: bvp.stairAtrium.src, alt: bvp.stairAtrium.alt, caption: "BVP project photograph, finished interior" },
 ];
 
 // Sequential reveal: each step animates in as it arrives, the active step is
@@ -60,7 +61,7 @@ export default function ProjectProcess() {
               <div className={`lg:col-span-7 ${i % 2 ? "lg:order-1" : ""}`}>
                 <div className="img-mask relative aspect-[4/3] overflow-hidden bg-dark-secondary lg:aspect-[16/10]">
                   <div className="img-inner absolute inset-0">
-                    <Image src={s.src} alt={s.alt} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+                    <Image src={s.src} alt={s.alt} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" style={s.position ? { objectPosition: s.position } : undefined} />
                   </div>
                   <p className="t-label absolute bottom-3 left-4 bg-dark px-3 py-1 text-on-dark">{s.caption}</p>
                 </div>

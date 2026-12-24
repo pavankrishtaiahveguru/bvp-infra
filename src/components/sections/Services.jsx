@@ -16,6 +16,8 @@ const layout = [
   "lg:col-span-7", "lg:col-span-5 lg:mt-16",
 ];
 const ratio = ["aspect-[16/10]", "aspect-[4/5]", "aspect-[4/5]", "aspect-[16/10]", "aspect-[5/4]", "aspect-[5/4]", "aspect-[16/10]", "aspect-[4/5]"];
+// Homepage preview frames: the interiors card holds a landscape room, so it uses 5/4.
+const previewRatio = ["aspect-[16/10]", "aspect-[5/4]", "aspect-[4/5]", "aspect-[16/10]"];
 
 // `preview` is the homepage version: four services, each linking to its place on /services.
 export default function Services({ preview = false }) {
@@ -49,9 +51,9 @@ export default function Services({ preview = false }) {
         <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:mt-20 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-6">
           {services.map((s, i) => (
             <article id={preview ? undefined : `service-${s.id}`} key={s.id} className={`svc group relative scroll-mt-28 ${layout[i]}`}>
-              <div className={`svc-img relative overflow-hidden bg-dark-secondary ${ratio[i]} md:max-lg:aspect-[4/3]`} style={{ clipPath: "inset(0 0 0 0)" }}>
+              <div className={`svc-img relative overflow-hidden bg-dark-secondary ${(preview ? previewRatio : ratio)[i]} md:max-lg:aspect-[4/3]`} style={{ clipPath: "inset(0 0 0 0)" }}>
                 <div className="svc-photo absolute inset-0">
-                  <Image src={s.src} alt={s.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
+                  <Image src={(preview && s.home?.src) || s.src} alt={(preview && s.home?.alt) || s.alt} fill sizes={preview ? "(min-width:1600px) 900px, (min-width:1024px) 58vw, (min-width:768px) 50vw, 100vw" : "(min-width:768px) 50vw, 100vw"} style={preview && s.home?.position ? { objectPosition: s.home.position } : undefined} className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
                 </div>
                 <div className="absolute inset-0 bg-dark/25 transition-opacity duration-700 group-hover:opacity-0" />
                 <div className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-accent-light transition-transform duration-700 group-hover:scale-x-100" />

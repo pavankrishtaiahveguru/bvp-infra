@@ -6,7 +6,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { DUR, EASE } from "@/lib/motion";
 import TextReveal from "@/components/animations/TextReveal";
 import Button from "@/components/ui/Button";
-import { photos } from "@/data/projects";
+import { bvp } from "@/data/bvp-photos";
 import { SITE_URL } from "@/data/site";
 
 // One dominant real BVP photograph (Phoenix IVY), headline overlapping its edge.
@@ -46,20 +46,20 @@ export default function AboutHero() {
       <div className="ah-image img-mask relative order-2 mt-12 aspect-[4/3] sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[56%]">
         <div className="img-inner absolute inset-0">
           <Image
-            src={photos.ivyWood}
-            alt="Timber-ceilinged interior with glazed walls and a polished timber floor at Phoenix IVY"
+            src={bvp.hallCurve.src}
+            alt={bvp.hallCurve.alt}
             fill
             preload
             fetchPriority="high"
             sizes="(min-width:1024px) 56vw, 100vw"
-            className="object-cover object-[50%_45%]"
+            className="object-cover object-[62%_50%]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-dark/55 via-transparent via-30% to-transparent" />
           <div className="absolute inset-0 hidden bg-gradient-to-r from-dark via-dark/25 via-30% to-transparent lg:block" />
         </div>
       </div>
       <span className="ah-accent reveal pointer-events-none absolute right-[calc(56%-2px)] top-[22%] hidden h-32 w-1 bg-gradient-to-b from-accent-light to-accent lg:block" aria-hidden="true" />
-      <p className="ah-note reveal t-label absolute bottom-3 left-[var(--gutter)] z-10 bg-dark/80 px-3 py-1.5 text-on-dark lg:bottom-4 lg:left-auto lg:right-[var(--gutter)]">Phoenix IVY, project photograph</p>
+      <p className="ah-note reveal t-label absolute bottom-3 left-[var(--gutter)] z-10 bg-dark/80 px-3 py-1.5 text-on-dark lg:bottom-4 lg:left-auto lg:right-[var(--gutter)]">BVP project photograph, conference hall</p>
 
       <div className="container-custom relative z-10 order-1 pb-0 pt-32 lg:py-40">
         <div className="lg:max-w-[62%]">

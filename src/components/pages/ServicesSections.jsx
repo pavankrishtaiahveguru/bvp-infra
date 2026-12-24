@@ -13,7 +13,7 @@ export function ServiceList() {
         <section key={s.id} id={`service-${s.id}`} aria-labelledby={`h-${s.id}`} className={`section ${i % 2 ? "bg-secondary" : "bg-background"}`}>
           <div className="container-custom grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <div className={`lg:col-span-6 ${i % 2 ? "lg:order-2 lg:col-start-7" : ""}`}>
-              <ImageReveal src={s.src} alt={s.alt} className="aspect-[4/3] w-full lg:aspect-[5/4]" sizes="(min-width:1024px) 48vw, 100vw" fast />
+              <ImageReveal src={s.src} alt={s.alt} position={s.position} className="aspect-[4/3] w-full lg:aspect-[5/4]" sizes="(min-width:1024px) 48vw, 100vw" fast />
             </div>
             <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : "lg:col-start-8"}`}>
               <ScrollReveal as="span" className="t-stat block text-[3.5rem] text-primary/25 lg:text-[5rem]">{String(i + 1).padStart(2, "0")}</ScrollReveal>

@@ -1,7 +1,7 @@
 import TextReveal from "@/components/animations/TextReveal";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import ImageReveal from "@/components/animations/ImageReveal";
-import { photos } from "@/data/projects";
+import { bvp } from "@/data/bvp-photos";
 
 const points = [
   ["Quality-focused execution", "Finishing and quality checks are built into every stage of delivery, not left to the end."],
@@ -18,8 +18,8 @@ export default function WhyBVP() {
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <TextReveal as="h2" className="t-heading" lines={["Built on Precision.", "Driven by", "Possibility."]} />
           <div className="relative mt-12 max-w-[640px] lg:mt-14">
-            <ImageReveal src={photos.wiproTeam} alt="BVP site team at work on the Wipro GNDC SOC project" className="aspect-[4/3] w-full lg:aspect-[5/4]" sizes="(min-width:1024px) 40vw, 100vw" position="center 30%" />
-            <p className="t-label mt-3 text-muted">Wipro GNDC SOC, on site</p>
+            <ImageReveal src={bvp.hallWide.src} alt={bvp.hallWide.alt} className="aspect-[4/3] w-full lg:aspect-[5/4]" sizes="(min-width:1024px) 40vw, 100vw" position="center 60%" />
+            <p className="t-label mt-3 text-muted">BVP project photograph, training hall</p>
           </div>
         </div>
 
