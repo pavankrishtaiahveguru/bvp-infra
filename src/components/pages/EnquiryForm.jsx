@@ -1,8 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { DUR, EASE } from "@/lib/motion";
-import { CONTACT } from "@/data/contact";
+import { CONTACT, whatsappLink } from "@/data/contact";
 import { services } from "@/data/services";
 
 // One labelled control with its error message. `children` receives the shared a11y props.
@@ -26,12 +27,34 @@ const Group = ({ title, children }) => (
   </fieldset>
 );
 
-// Opens the visitor's email app with the enquiry pre-filled (no server involved).
+// Empty optional fields are left out of the message.
+const enquiryText = (f) => [
+  "Hello BVP Infra Team,",
+  "",
+  "I would like to enquire about your services.",
+  "",
+  `Name: ${f.name}`,
+  f.company ? `Company: ${f.company}` : null,
+  `Phone: ${f.phone}`,
+  f.email ? `Email: ${f.email}` : null,
+  `Service: ${f.type}`,
+  f.location ? `Project Location: ${f.location}` : null,
+  f.budget ? `Project Budget: ${f.budget}` : null,
+  "",
+  "Project Details:",
+  f.message,
+  "",
+  "Looking forward to hearing from your team.",
+  "",
+  "Thank you.",
+].filter((line) => typeof line === "string").join("\n");
+
+// Opens WhatsApp with the enquiry pre-filled (no server involved).
 export default function EnquiryForm() {
   const root = useRef(null);
   const summary = useRef(null);
   const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(""); // the WhatsApp link once opened
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -43,33 +66,23 @@ export default function EnquiryForm() {
 
   const onSubmit = (e) => {
     e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.currentTarget));
+    const f = Object.fromEntries([...new FormData(e.currentTarget)].map(([k, v]) => [k, v.trim()]));
+    const digits = f.phone.replace(/\D/g, "").length;
     const next = {};
-    if (!f.name?.trim()) next.name = "Enter your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email?.trim() ?? "")) next.email = "Enter an email like name@company.com.";
-    if (!f.type) next.type = "Choose a project type.";
-    if (!f.location?.trim()) next.location = "Enter the city or site for the project.";
-    if (!f.message?.trim()) next.message = "Tell us a little about the project.";
+    if (!f.name) next.name = "Enter your name.";
+    if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) next.email = "Enter an email like name@company.com, or leave it empty.";
+    if (!f.phone) next.phone = "Enter your phone number.";
+    else if (!/^\+?[\d\s().-]+$/.test(f.phone) || digits < 10 || digits > 15) next.phone = "Enter a phone number with 10 to 15 digits.";
+    if (!f.type) next.type = "Choose a service.";
+    if (!f.message) next.message = "Tell us a little about the project.";
     setErrors(next);
-    setSent(false);
+    setSent("");
     if (Object.keys(next).length) { requestAnimationFrame(() => summary.current?.focus()); return; }
 
-    const lines = [
-      `Name: ${f.name.trim()}`,
-      ...(f.company?.trim() ? [`Company: ${f.company.trim()}`] : []),
-      `Email: ${f.email.trim()}`,
-      ...(f.phone?.trim() ? [`Phone: ${f.phone.trim()}`] : []),
-      `Project type: ${f.type}`,
-      `Project location: ${f.location.trim()}`,
-      ...(f.budget?.trim() ? [`Project budget: ${f.budget.trim()}`] : []),
-      "",
-      f.message.trim(),
-    ];
-    const subject = `Project enquiry from ${f.name.trim()}`;
-    const a = document.createElement("a");
-    a.href = `${CONTACT.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    a.click();
-    setSent(true);
+    const url = whatsappLink(enquiryText(f));
+    window.open(url, "_blank", "noopener,noreferrer");
+    // With noopener, window.open cannot report a blocked popup, so keep a plain link available.
+    setSent(url);
   };
 
   const keys = Object.keys(errors);
@@ -95,16 +108,16 @@ export default function EnquiryForm() {
         <Field name="company" label="Company name" optional>
           {(p) => <input {...p} autoComplete="organization" placeholder="Where you work" />}
         </Field>
-        <Field name="email" label="Email address" error={errors.email}>
-          {(p) => <input {...p} type="email" autoComplete="email" inputMode="email" required placeholder="name@company.com" />}
+        <Field name="email" label="Email address" optional error={errors.email}>
+          {(p) => <input {...p} type="email" autoComplete="email" inputMode="email" placeholder="name@company.com" />}
         </Field>
-        <Field name="phone" label="Phone number" optional>
-          {(p) => <input {...p} type="tel" autoComplete="tel" inputMode="tel" placeholder="Include your country code" />}
+        <Field name="phone" label="Phone number" error={errors.phone}>
+          {(p) => <input {...p} type="tel" autoComplete="tel" inputMode="tel" required placeholder="+91 98765 43210" />}
         </Field>
       </Group>
 
       <Group title="Your project">
-        <Field name="type" label="Project type" error={errors.type}>
+        <Field name="type" label="Service interested in" error={errors.type}>
           {(p) => (
             <span className="relative block">
               <select {...p} defaultValue="" required className="field appearance-none pr-12">
@@ -118,27 +131,33 @@ export default function EnquiryForm() {
             </span>
           )}
         </Field>
-        <Field name="location" label="Project location" error={errors.location}>
-          {(p) => <input {...p} autoComplete="off" required placeholder="City or site" />}
+        <Field name="location" label="Project location" optional>
+          {(p) => <input {...p} autoComplete="off" placeholder="City or site" />}
         </Field>
         <Field name="budget" label="Project budget" optional className="@lg:col-span-2">
           {(p) => <input {...p} autoComplete="off" placeholder="An approximate range, if you know it" />}
         </Field>
         <Field name="message" label="Project details" error={errors.message} className="@lg:col-span-2">
-          {(p) => <textarea {...p} rows={7} required className="field min-h-44 resize-y leading-relaxed" placeholder="Tell us about your space, requirements, location and project timeline…" />}
+          {(p) => <textarea {...p} rows={7} required maxLength={2000} className="field min-h-44 resize-y leading-relaxed" placeholder="Tell us about your space, requirements, location and project timeline…" />}
         </Field>
       </Group>
 
-      <div className="reveal mt-8 flex flex-col gap-4 border-t border-border pt-8 xl:flex-row xl:items-center xl:gap-8">
-        <button type="submit" className="btn btn-solid t-btn w-full shrink-0 justify-center !min-h-14 sm:w-auto sm:self-start">
-          <span>Send project enquiry</span>
-          <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5" stroke="currentColor" strokeWidth="1.5" /></svg>
+      <div className="reveal mt-8 border-t border-border pt-8">
+        <button type="submit" className="btn btn-solid t-btn w-full justify-center !min-h-14 sm:w-auto">
+          <FaWhatsapp size={20} aria-hidden="true" />
+          <span>Send Enquiry on WhatsApp</span>
         </button>
-        <p className="t-small max-w-sm text-muted">This opens your email app with the enquiry filled in. Nothing is sent until you press send there.</p>
+        <p className="t-small mt-4 max-w-md text-muted">This opens WhatsApp with the enquiry filled in. Nothing is sent until you press send there.</p>
       </div>
 
       <p role="status" className={`t-small ${sent ? "mt-6 border-l-4 border-accent bg-secondary p-4 text-foreground" : "sr-only"}`}>
-        {sent && <>Your enquiry is not sent yet. Press send in your email app to finish. If the app did not open, write to <a className="underline" href={CONTACT.emailHref}>{CONTACT.email}</a> or call <a className="underline tabular" href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>.</>}
+        {sent && (
+          <>
+            Your enquiry is not sent yet. Press send in WhatsApp to finish.{" "}
+            If WhatsApp did not open, <a className="underline" href={sent} target="_blank" rel="noopener noreferrer">open it here</a>.{" "}
+            You can also write to <a className="underline" href={CONTACT.emailHref}>{CONTACT.email}</a> or call <a className="underline tabular" href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>.
+          </>
+        )}
       </p>
     </form>
   );

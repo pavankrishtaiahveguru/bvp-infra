@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { FaWhatsapp } from "react-icons/fa6";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { DUR, EASE } from "@/lib/motion";
-import { CONTACT } from "@/data/contact";
+import { CONTACT, whatsappLink } from "@/data/contact";
 
 const linkCls = "t-subheading inline-flex min-h-11 items-center text-white underline decoration-white/25 underline-offset-8 transition-colors hover:text-accent-light hover:decoration-accent-light";
 
@@ -66,6 +67,13 @@ export default function ContactPanel() {
           </dd>
         </div>
       </dl>
+
+      <div className="panel-row mt-6 border-t border-white/10 pt-6">
+        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline t-btn w-full justify-center text-center !min-h-14 !gap-2.5 !whitespace-normal !px-4 !py-3">
+          <FaWhatsapp size={20} className="shrink-0" aria-hidden="true" />
+          <span>Chat with us on WhatsApp</span>
+        </a>
+      </div>
     </div>
   );
 }

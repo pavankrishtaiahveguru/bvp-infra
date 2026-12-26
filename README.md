@@ -16,19 +16,20 @@ Built with the Next.js App Router, Tailwind CSS and GSAP, with an editorial, arc
 1. [About BVP Infra Projects](#about-bvp-infra-projects)
 2. [Website Features](#website-features)
 3. [Pages and Routes](#pages-and-routes)
-4. [Technology Stack](#technology-stack)
-5. [GSAP Animation Architecture](#gsap-animation-architecture)
-6. [UI/UX and Design System](#uiux-and-design-system)
-7. [Project Folder Structure](#project-folder-structure)
-8. [Image and Asset Management](#image-and-asset-management)
-9. [Installation and Setup](#installation-and-setup)
-10. [Environment Variables](#environment-variables)
-11. [Development Commands](#development-commands)
-12. [Build and Production Deployment](#build-and-production-deployment)
-13. [SEO and Performance](#seo-and-performance)
-14. [Responsive Design](#responsive-design)
-15. [Contact Information](#contact-information)
-16. [License](#license)
+4. [Contact Form and WhatsApp](#contact-form-and-whatsapp)
+5. [Technology Stack](#technology-stack)
+6. [GSAP Animation Architecture](#gsap-animation-architecture)
+7. [UI/UX and Design System](#uiux-and-design-system)
+8. [Project Folder Structure](#project-folder-structure)
+9. [Image and Asset Management](#image-and-asset-management)
+10. [Installation and Setup](#installation-and-setup)
+11. [Environment Variables](#environment-variables)
+12. [Development Commands](#development-commands)
+13. [Build and Production Deployment](#build-and-production-deployment)
+14. [SEO and Performance](#seo-and-performance)
+15. [Responsive Design](#responsive-design)
+16. [Contact Information](#contact-information)
+17. [License](#license)
 
 ## About BVP Infra Projects
 
@@ -49,12 +50,13 @@ Its project portfolio covers work for Phoenix Group, Infosys and Wipro, and the 
 
 ## Website Features
 
-- Six App Router pages sharing a common navbar, footer and call-to-action band.
+- Six App Router pages sharing a common navbar and footer.
+- Animated preloader on the first visit of a browser session.
 - Homepage with a hero, philosophy, services preview, a pinned horizontal featured-projects gallery, a client logo marquee, a "Why BVP" section and a contact call-to-action.
 - Projects page with a category filter, a stage legend (completed work, site progress, design render) and per-client project sections.
 - Native `<dialog>` lightbox for project photographs ([ProjectDetail.jsx](src/components/pages/ProjectDetail.jsx)).
 - Services dropdown in the navbar that links to individual service anchors on `/services`.
-- Enquiry form with client-side validation. On submit it opens the visitor's email app with the enquiry pre-filled (`mailto:`); no backend is involved.
+- Enquiry form that opens WhatsApp with the message pre-filled, plus a direct WhatsApp chat link. See [Contact Form and WhatsApp](#contact-form-and-whatsapp).
 - Smooth scrolling with Lenis, driven by the GSAP ticker.
 - Animated client logo marquee with a pause control.
 - Back-to-top button, skip-to-content link and a custom 404 page.
@@ -72,11 +74,30 @@ All pages are implemented with the Next.js App Router under [src/app/](src/app).
 | `/services` | [services/page.js](src/app/services/page.js) | Services. A page header, the list of eight disciplines (each with an anchor like `#service-civil`), an execution-approach section and a CTA band. |
 | `/projects` | [projects/page.js](src/app/projects/page.js) | Projects. Stage legend, a filterable portfolio grid, and separate sections for Phoenix Group, Infosys and Wipro. Images open in a lightbox. |
 | `/clients` | [clients/page.js](src/app/clients/page.js) | Clients. Client grid with links to related project photographs, a scrolling logo marquee, a partnership/trust section and a CTA band. |
-| `/contact` | [contact/page.js](src/app/contact/page.js) | Contact. Contact details for Vinod Kumar B, the enquiry form and an enquiry guide. |
+| `/contact` | [contact/page.js](src/app/contact/page.js) | Contact. The WhatsApp enquiry form, a panel with contact details for Vinod Kumar B (with copy-email and WhatsApp chat buttons) and an enquiry guide. |
 
 Additional route files: [not-found.js](src/app/not-found.js) (404), [robots.js](src/app/robots.js) and [sitemap.js](src/app/sitemap.js).
 
 > The "Impact" section on `/about` shows figures supplied from a company report (labelled in the UI as not live statistics). Update them in [Impact.jsx](src/components/sections/Impact.jsx) when new figures are available.
+
+## Contact Form and WhatsApp
+
+The form on `/contact` ([EnquiryForm.jsx](src/components/pages/EnquiryForm.jsx)) has no backend. **Send Enquiry on WhatsApp** validates the fields, builds a message and opens `https://wa.me/<number>?text=...` in a new tab. WhatsApp opens with the message filled in, and nothing is sent until the visitor presses send there. The values stay in the form afterwards.
+
+| Field | Required | Rule |
+|---|---|---|
+| Full name | Yes | Not empty |
+| Company name | No | |
+| Email address | No | Valid format if entered |
+| Phone number | Yes | 10 to 15 digits; `+`, spaces, hyphens, dots and brackets are allowed |
+| Service interested in | Yes | One of the eight services, or "Something else" |
+| Project location | No | |
+| Project budget | No | |
+| Project details | Yes | Not empty, up to 2,000 characters |
+
+Empty optional fields are left out of the message. **Chat with us on WhatsApp**, in the contact panel ([ContactPanel.jsx](src/components/pages/ContactPanel.jsx)), opens a conversation with no pre-filled text.
+
+The number and the link builder (`whatsappLink()`) are in [contact.js](src/data/contact.js).
 
 ## Technology Stack
 
@@ -119,6 +140,7 @@ GSAP is configured once in [src/lib/gsap.js](src/lib/gsap.js), which registers `
 
 **Where it is used**
 
+- **Preloader** ([Preloader.jsx](src/components/common/Preloader.jsx)): shown once per browser session. It waits for the page and fonts (at most 6 seconds from navigation start), then lifts and releases the entrance animations through [preloader.js](src/lib/preloader.js).
 - **Pinned horizontal project gallery** ([FeaturedProjects.jsx](src/components/sections/FeaturedProjects.jsx)): the section is pinned and vertical scroll (wheel or touch) scrubs the track sideways. Travel distance is measured from the real track width, uses `invalidateOnRefresh`, and a `ResizeObserver` triggers a refresh when the track size changes. A progress bar tracks the scroll.
 - **Scroll-based storytelling**: [ProjectProcess.jsx](src/components/sections/ProjectProcess.jsx) highlights each step as it passes and fills a progress rail with scroll (no pinning). [Impact.jsx](src/components/sections/Impact.jsx) counts figures up on scroll.
 - **Hero entrance** ([Hero.jsx](src/components/sections/Hero.jsx)): a timeline with an image scale-in and animated "louver" panels, followed by a single scrubbed scroll exit.
@@ -173,6 +195,7 @@ Accessibility details present in the code include a skip link, focus-visible sty
 ```text
 bvp-infra/
 ├── AGENTS.md                      # Notes for AI coding agents (Next.js docs pointer)
+├── IMAGE_AUDIT_REPORT.md          # Image inventory and WebP migration record
 ├── IMAGE_REQUIREMENTS.md          # Assets that should be replaced with better sources
 ├── README.md
 ├── eslint.config.mjs              # ESLint configuration
@@ -183,10 +206,13 @@ bvp-infra/
 ├── public/
 │   ├── staffarc-logo.avif         # Developer credit logo (footer)
 │   ├── logo/
-│   │   └── bvp-logo.png           # BVP company logo
+│   │   ├── bvp-logo.webp          # BVP logo used in the navbar and footer
+│   │   ├── bvp-logo.svg           # BVP logo used in the preloader
+│   │   └── bvp-logo.png           # Brand master, not referenced by the site
 │   └── images/
 │       ├── hero/
 │       │   └── bvp-infrastructure-hero.webp
+│       ├── BVP/                   # BVP photographs (.webp), not tied to a named project
 │       ├── BVP_client_logos/      # 11 client logos (.webp) + README.txt
 │       └── BVP_projects/          # Project photographs by client
 │           ├── IMAGE_INDEX.txt
@@ -214,28 +240,30 @@ bvp-infra/
     ├── components/
     │   ├── animations/            # SmoothScroll, TextReveal, ScrollReveal, RevealGrid,
     │   │                          # ImageReveal, ParallaxImage
-    │   ├── common/                # DevelopedByStaffArc
+    │   ├── common/                # Preloader, DevelopedByStaffArc
     │   ├── layout/                # Navbar, Footer, PageHeader, CTABand, BackToTop
     │   ├── pages/                 # Page-specific sections: AboutHero, AboutSections,
-    │   │                          # ClientsSections, ContactSections, EnquiryForm,
-    │   │                          # PortfolioGrid, ProjectDetail, ProjectsSections,
-    │   │                          # ServicesSections
+    │   │                          # ClientsSections, ContactSections, ContactPanel,
+    │   │                          # ContactHeroArt, EnquiryForm, PortfolioGrid,
+    │   │                          # ProjectDetail, ProjectsSections, ServicesSections
     │   ├── sections/              # Homepage/shared sections: Hero, Philosophy, Services,
     │   │                          # FeaturedProjects, Clients, WhyBVP, ContactCTA,
     │   │                          # ProjectProcess, Impact
     │   └── ui/                    # Button, Logo, LogoMarquee, ProjectCard,
-    │                              # SectionHeading, StageBadge
+    │                              # SectionHeading (currently unused), StageBadge
     ├── data/
     │   ├── site.js                # Site name, nav links, routes
-    │   ├── contact.js             # Verified contact details
+    │   ├── contact.js             # Verified contact details, WhatsApp link builder
     │   ├── services.js            # The eight service entries
     │   ├── clients.js             # Client names, logo paths and dimensions
     │   ├── projects.js            # Featured projects, portfolio entries, categories
-    │   └── project-images.js      # Generated list of project images (path, size, stage, label)
+    │   ├── project-images.js      # Generated list of project images (path, size, stage, label)
+    │   └── bvp-photos.js          # BVP photograph paths and alt text
     └── lib/
         ├── gsap.js                # GSAP/ScrollTrigger/useGSAP registration, media queries
         ├── motion.js              # Duration, easing and stagger tokens
         ├── seo.js                 # pageMeta() helper for per-route metadata
+        ├── preloader.js           # Signals entrance animations when the preloader lifts
         └── utils.js               # Shared helpers
 ```
 
@@ -247,10 +275,11 @@ All static assets live in [public/](public) and are served from the site root.
 
 | Location | Contents |
 |---|---|
+| `public/images/BVP/` | 15 BVP photographs, registered with alt text in [bvp-photos.js](src/data/bvp-photos.js). Four are listed there but not currently displayed. |
 | `public/images/BVP_projects/` | BVP site photographs and design renders, grouped by client then project (Infosys, Phoenix Group, Wipro). [IMAGE_INDEX.txt](public/images/BVP_projects/IMAGE_INDEX.txt) indexes them. |
 | `public/images/BVP_client_logos/` | 11 client logos as WebP. See the folder's `README.txt` for provenance. |
 | `public/images/hero/` | Homepage hero image (`bvp-infrastructure-hero.webp`). |
-| `public/logo/bvp-logo.png` | BVP company logo. |
+| `public/logo/` | BVP logo: `bvp-logo.webp` (navbar, footer), `bvp-logo.svg` (preloader) and `bvp-logo.png` (brand master, not referenced by the site). |
 | `src/app/` | `icon.png`, `opengraph-image.jpg` and `twitter-image.jpg` (Next.js file-based metadata). |
 | `public/staffarc-logo.avif` | Developer credit logo used in the footer. |
 
@@ -261,15 +290,17 @@ import Image from "next/image";
 
 <Image
   src="/images/hero/bvp-infrastructure-hero.webp"
-  alt="BVP Infra Projects"
-  width={1679}
-  height={937}
+  alt="Modern commercial building (illustrative image)"
+  width={2560}
+  height={1440}
 />
 ```
 
 Project folder names contain spaces, so their URLs are percent-encoded (for example `/images/BVP_projects/Infosys/Infosys%20BBSR%20MC%20Hall/...`).
 
 **Adding or changing images**
+
+- Add photographs as WebP (quality about 82). `icon.png`, `opengraph-image.jpg` and `twitter-image.jpg` stay in PNG/JPEG because Next.js metadata files do not accept WebP for these.
 
 - Project images are listed in [src/data/project-images.js](src/data/project-images.js), which records each file's path, pixel size, `stage` (`completed`, `progress`, `render` or `photo`, inferred from the file name) and label. Portfolio entries in [src/data/projects.js](src/data/projects.js) pull their images from it by folder. The file header says it was generated, so update it when files are added or removed.
 - Client logos are registered in [src/data/clients.js](src/data/clients.js) with their real width and height so aspect ratios are preserved.
@@ -278,10 +309,10 @@ Project folder names contain spaces, so their URLs are percent-encoded (for exam
 
 ## Installation and Setup
 
-**Prerequisites:** Node.js and npm. Check the Next.js version requirements in `node_modules/next/dist/docs/` after installing.
+**Prerequisites:** Node.js 20.9 or later, and npm.
 
 ```bash
-git clone bvp-infra.git
+git clone https://github.com/pavankrishtaiahveguru/bvp-infra.git
 cd bvp-infra
 npm install
 npm run dev
@@ -291,16 +322,18 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. The page re
 
 ## Environment Variables
 
-The project needs **no environment variables to run locally**. One optional variable is read in the source:
+The project needs **no environment variables to run locally**. Two optional variables are read in the source:
 
 | Variable | Required | Purpose |
 |---|---|---|
+| `NEXT_PUBLIC_BVP_WHATSAPP_NUMBER` | Optional | Business WhatsApp number in international format, digits only. Defaults to `919392180518` ([contact.js](src/data/contact.js)). |
 | `NEXT_PUBLIC_SITE_URL` | Optional (recommended in production) | The production origin, e.g. `https://your-domain`. Used for `metadataBase` (canonical and Open Graph URLs), the Organization JSON-LD `url`, `sitemap.xml` and the sitemap line in `robots.txt`. If unset, `metadataBase` falls back to `http://localhost:3000`, the sitemap is empty and `robots.txt` omits the sitemap line. |
 
-Set it in a local `.env.local` file or in your hosting provider's settings. `.env*` files are git-ignored. No secrets, API keys or tokens are used.
+Set them in a local `.env.local` file or in your hosting provider's settings. `.env*` files are git-ignored. No secrets, API keys or tokens are used.
 
 ```bash
 # .env.local
+NEXT_PUBLIC_BVP_WHATSAPP_NUMBER=919392180518
 NEXT_PUBLIC_SITE_URL=https://your-domain
 ```
 
@@ -326,7 +359,7 @@ npm run start
 2. Run `npm run build`, then `npm run start` to serve it (port 3000 by default).
 3. The repository has no host-specific configuration. It can be deployed to any platform that supports Next.js, such as Vercel or a Node.js server. Note that `.vercel` is in `.gitignore`.
 
-The contact form uses `mailto:` and needs no server-side service.
+The contact form uses a `wa.me` link and needs no server-side service.
 
 ## SEO and Performance
 
@@ -341,7 +374,7 @@ The contact form uses `mailto:` and needs no server-side service.
 
 **Performance**
 
-- `next/image` for images, with `sizes` hints and `priority`/eager loading where set.
+- `next/image` for images, with `sizes` hints, and `preload` or eager loading for above-the-fold images. Source images are WebP.
 - `next/font` for Sora and Manrope with `display: swap`, self-hosted by Next.js.
 - React Compiler enabled.
 - Transform and opacity based animations, batched scroll triggers in grids, and `ScrollTrigger.refresh()` after fonts and images settle.
@@ -365,6 +398,8 @@ The contact form uses `mailto:` and needs no server-side service.
 | Contact person | Vinod Kumar B |
 | Phone | [+91 9392180518](tel:+919392180518) |
 | Email | [info@bvpinfra.co.in](mailto:info@bvpinfra.co.in) |
+
+**Changing contact details:** [contact.js](src/data/contact.js) feeds the contact panel and form, but the phone number is also written out in the JSON-LD in [layout.js](src/app/layout.js) and in the page description in [contact/page.js](src/app/contact/page.js), which also repeats the name and email. Update all three. The WhatsApp number is separate (see [Environment Variables](#environment-variables)).
 
 Repository: [github.com/pavankrishtaiahveguru/bvp-infra](https://github.com/pavankrishtaiahveguru/bvp-infra)
 
