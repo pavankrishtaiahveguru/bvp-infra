@@ -115,7 +115,7 @@ export default function Footer() {
       </RevealGrid>
 
       <div className="relative border-t border-white/10">
-        <div className="container-custom flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-custom flex flex-col gap-1 pb-24 pt-4 sm:flex-row sm:items-center sm:justify-between sm:pb-4 sm:pr-28">
           <p className="t-label text-on-dark-muted">
             © {new Date().getFullYear()} BVP Infra Projects. All rights
             reserved.

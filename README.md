@@ -52,6 +52,7 @@ Its project portfolio covers work for Phoenix Group, Infosys and Wipro, and the 
 
 - Six App Router pages sharing a common navbar and footer.
 - Animated preloader on the first visit of a browser session.
+- Floating WhatsApp chat button on every page ([FloatingWhatsApp.jsx](src/components/common/FloatingWhatsApp.jsx)).
 - Homepage with a hero, philosophy, services preview, a pinned horizontal featured-projects gallery, a client logo marquee, a "Why BVP" section and a contact call-to-action.
 - Projects page with a category filter, a stage legend (completed work, site progress, design render) and per-client project sections.
 - Native `<dialog>` lightbox for project photographs ([ProjectDetail.jsx](src/components/pages/ProjectDetail.jsx)).
@@ -240,7 +241,7 @@ bvp-infra/
     ├── components/
     │   ├── animations/            # SmoothScroll, TextReveal, ScrollReveal, RevealGrid,
     │   │                          # ImageReveal, ParallaxImage
-    │   ├── common/                # Preloader, DevelopedByStaffArc
+    │   ├── common/                # Preloader, FloatingWhatsApp, DevelopedByStaffArc
     │   ├── layout/                # Navbar, Footer, PageHeader, CTABand, BackToTop
     │   ├── pages/                 # Page-specific sections: AboutHero, AboutSections,
     │   │                          # ClientsSections, ContactSections, ContactPanel,

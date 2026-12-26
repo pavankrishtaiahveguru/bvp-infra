@@ -4,6 +4,7 @@ import SmoothScroll from "@/components/animations/SmoothScroll";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Preloader from "@/components/common/Preloader";
+import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
 import { CONTACT } from "@/data/contact";
 
 // Two families: Sora for display/headings, Manrope for body and UI.
@@ -62,6 +63,7 @@ export default function RootLayout({ children }) {
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
+          <FloatingWhatsApp />
         </SmoothScroll>
       </body>
     </html>
